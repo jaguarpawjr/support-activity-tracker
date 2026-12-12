@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\DailyActivity;
+use App\Models\SupportActivityAvailabilityPeriod;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\ValidationException;
@@ -20,6 +22,10 @@ new class extends Component
     public string $statusFilter = 'all';
 
     public string $search = '';
+
+    public string $authorFilter = 'all';
+
+    public string $assigneeFilter = 'all';
 
     #[Locked]
     public string $appliedFromDate = '';
@@ -47,6 +53,18 @@ new class extends Component
         $this->resetPage();
     }
 
+    public function updatedAuthorFilter(): void
+    {
+        abort_unless($this->authorFilter === 'all' || ctype_digit($this->authorFilter), 422);
+        $this->resetPage();
+    }
+
+    public function updatedAssigneeFilter(): void
+    {
+        abort_unless($this->assigneeFilter === 'all' || ctype_digit($this->assigneeFilter), 422);
+        $this->resetPage();
+    }
+
     public function updatedSearch(): void
     {
         $this->search = mb_substr($this->search, 0, 100);
@@ -60,12 +78,65 @@ new class extends Component
 
         return DailyActivity::query()
             ->with(['supportActivity', 'updates.user'])
-            ->whereBetween('activity_date', [$from, $to])
+            ->whereDate('activity_date', '>=', $from)
+            ->whereDate('activity_date', '<=', $to)
             ->when($this->statusFilter !== 'all', fn ($query) => $query->where('status', $this->statusFilter))
             ->when(trim($this->search) !== '', fn ($query) => $query->whereHas('supportActivity', fn ($activity) => $activity->where('name', 'like', '%'.addcslashes(trim($this->search), '\\%_').'%')))
+            ->when(ctype_digit($this->authorFilter), fn ($query) => $query->whereHas('updates', fn ($updates) => $updates->where('user_id', (int) $this->authorFilter)))
+            ->when(ctype_digit($this->assigneeFilter), fn ($query) => $query->where('responsible_user_id', (int) $this->assigneeFilter))
             ->orderByDesc('activity_date')
             ->orderByDesc('updated_at')
             ->paginate(15);
+    }
+
+    #[Computed]
+    public function notReportedDays(): ?int
+    {
+        if ($this->authorFilter !== 'all' || $this->assigneeFilter !== 'all') {
+            return null;
+        }
+
+        [$from, $to] = $this->validatedAppliedRange();
+        $periods = SupportActivityAvailabilityPeriod::query()
+            ->whereDate('available_from', '<=', $to)
+            ->where(fn ($query) => $query->whereNull('available_until')->orWhereDate('available_until', '>=', $from))
+            ->get();
+
+        $reported = DailyActivity::query()
+            ->whereDate('activity_date', '>=', $from)
+            ->whereDate('activity_date', '<=', $to)
+            ->whereHas('updates')
+            ->get(['support_activity_id', 'activity_date'])
+            ->mapWithKeys(fn (DailyActivity $day): array => [$day->support_activity_id.':'.$day->activity_date->toDateString() => true]);
+
+        $missing = [];
+
+        foreach ($periods as $period) {
+            $start = Carbon::parse($period->available_from);
+            $end = $period->available_until ? Carbon::parse($period->available_until) : Carbon::parse($to);
+
+            if ($start->lt(Carbon::parse($from))) {
+                $start = Carbon::parse($from);
+            }
+            if ($end->gt(Carbon::parse($to))) {
+                $end = Carbon::parse($to);
+            }
+
+            for ($date = $start->copy(); $date->lte($end); $date->addDay()) {
+                $key = $period->support_activity_id.':'.$date->toDateString();
+                if (! $reported->has($key)) {
+                    $missing[$key] = true;
+                }
+            }
+        }
+
+        return count($missing);
+    }
+
+    #[Computed]
+    public function personnel()
+    {
+        return User::query()->orderBy('name')->get(['id', 'name']);
     }
 
     private function validatedRange(): array
@@ -119,15 +190,27 @@ new class extends Component
             <label for="history-search">SEARCH ACTIVITIES</label>
             <input id="history-search" type="search" wire:model.live.debounce.300ms="search" placeholder="Search by activity name…" />
         </div>
+        <div class="tracker-history-filters" aria-label="Personnel filters">
+            <div><label for="history-author">UPDATE AUTHOR</label><select id="history-author" wire:model.live="authorFilter"><option value="all">All authors</option>@foreach ($this->personnel as $person)<option value="{{ $person->id }}">{{ $person->name }}</option>@endforeach</select></div>
+            <div><label for="history-assignee">RESPONSIBLE ASSIGNEE</label><select id="history-assignee" wire:model.live="assigneeFilter"><option value="all">All assignees</option>@foreach ($this->personnel as $person)<option value="{{ $person->id }}">{{ $person->name }}</option>@endforeach</select></div>
+        </div>
         @error('fromDate') <p class="tracker-error">{{ $message }}</p> @enderror
         @error('toDate') <p class="tracker-error">{{ $message }}</p> @enderror
     </section>
 
     <section class="tracker-history-section">
+        <div class="tracker-notice" role="status">
+            @if ($this->notReportedDays !== null)
+                <strong>{{ $this->notReportedDays }}</strong> not-reported activity-days within recorded activity-availability periods.
+                Older missing days are not inferred where availability history is unavailable.
+            @else
+                Not-reported activity-days cannot be attributed to an update author or historically reliable assignee, so the total is shown only without personnel filters.
+            @endif
+        </div>
         <div class="tracker-section-heading">
             <div>
                 <p class="tracker-eyebrow">{{ Carbon::parse($appliedFromDate)->format('M j, Y') }} — {{ Carbon::parse($appliedToDate)->format('M j, Y') }}</p>
-                <h2>Reported activities</h2>
+                <h2>Daily activity records</h2>
             </div>
             <div class="tracker-filter-row" role="group" aria-label="Filter history by status">
                 @foreach (['all' => 'All', 'pending' => 'Pending', 'done' => 'Done'] as $key => $label)
@@ -143,7 +226,12 @@ new class extends Component
                 <article class="tracker-history-card">
                     <div class="tracker-history-card-top">
                         <div><span class="tracker-history-date">{{ $day->activity_date->format('D, M j') }}</span><h3>{{ $day->supportActivity->name }}</h3></div>
-                        <span class="tracker-status status-{{ $day->status }}">{{ str($day->status)->title() }}</span>
+                        <div class="tracker-filter-row">
+                            <span class="tracker-status status-{{ $day->status }}">{{ str($day->status)->title() }}</span>
+                            @if ($day->updates->isEmpty())
+                                <span class="tracker-status status-not_reported">Not reported</span>
+                            @endif
+                        </div>
                     </div>
                     @if ($latest)
                         <p class="tracker-history-latest"><strong>Latest note</strong> {{ $latest->remark }}</p>

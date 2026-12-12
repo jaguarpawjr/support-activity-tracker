@@ -111,8 +111,47 @@
         opacity: 1;
     }
     .sat-mobile-menu-inner { overflow: hidden; }
+
+    /* Hero initial load choreography (opacity & transform only, fast and non-blocking) */
+    @keyframes satFadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    @keyframes satHeroRise {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    @keyframes satHeroPreview {
+        from {
+            opacity: 0;
+            transform: translateY(16px) scale(0.988);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+    }
+
+    .sat-hero-nav { animation: satFadeIn 360ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both; }
+    .sat-hero-eyebrow { animation: satHeroRise 400ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both; }
+    .sat-hero-title { animation: satHeroRise 460ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both; }
+    .sat-hero-copy { animation: satHeroRise 440ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both; }
+    .sat-hero-cta-primary { animation: satHeroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) 210ms both; }
+    .sat-hero-cta-secondary { animation: satHeroRise 420ms cubic-bezier(0.22, 1, 0.36, 1) 260ms both; }
+    .sat-hero-meta { animation: satFadeIn 400ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+    .sat-hero-preview { animation: satHeroPreview 540ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both; }
+
+    /* Scroll-triggered transitions */
     .sat-reveal {
-        transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+        transition:
+            opacity 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--sat-delay, 0ms),
+            transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--sat-delay, 0ms);
     }
     .sat-js .sat-reveal:not(.is-visible) {
         opacity: 0;
@@ -121,6 +160,128 @@
     .sat-js .sat-reveal.is-visible {
         opacity: 1;
         transform: translateY(0);
+    }
+
+    /* Restrained photography reveal */
+    .sat-photo-reveal {
+        transition:
+            opacity 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--sat-delay, 80ms),
+            transform 620ms cubic-bezier(0.22, 1, 0.36, 1) var(--sat-delay, 80ms);
+    }
+    .sat-photo-reveal .sat-photo-img {
+        transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) var(--sat-delay, 80ms);
+    }
+    .sat-js .sat-photo-reveal:not(.is-visible) {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    .sat-js .sat-photo-reveal:not(.is-visible) .sat-photo-img {
+        transform: scale(1.028);
+    }
+    .sat-js .sat-photo-reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    .sat-js .sat-photo-reveal.is-visible .sat-photo-img {
+        transform: scale(1);
+    }
+
+    /* Progressive / sequential stagger items */
+    .sat-stagger-item {
+        transition:
+            opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sat-index, 0) * var(--sat-stagger-step, 75ms)),
+            transform 460ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--sat-index, 0) * var(--sat-stagger-step, 75ms));
+    }
+    .sat-js .sat-stagger:not(.is-visible) .sat-stagger-item {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    .sat-js .sat-stagger.is-visible .sat-stagger-item {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    /* Micro-interactions */
+    .sat-nav-link {
+        position: relative;
+        transition: color 180ms ease;
+    }
+    .sat-nav-link::after {
+        position: absolute;
+        right: 0;
+        bottom: -4px;
+        left: 0;
+        height: 1.5px;
+        border-radius: 99px;
+        background: #344F40;
+        content: '';
+        opacity: 0;
+        transform: scaleX(0.35);
+        transform-origin: center;
+        transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+    }
+    .sat-btn {
+        transition:
+            background-color 180ms ease,
+            border-color 180ms ease,
+            color 180ms ease,
+            box-shadow 200ms ease,
+            transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sat-card-interactive {
+        transition:
+            border-color 220ms ease,
+            box-shadow 240ms cubic-bezier(0.22, 1, 0.36, 1),
+            transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sat-row-interactive {
+        transition:
+            background-color 180ms ease,
+            border-color 180ms ease,
+            transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .sat-filter-pill {
+        cursor: pointer;
+        transition:
+            background-color 160ms ease,
+            border-color 160ms ease,
+            color 160ms ease,
+            transform 160ms ease;
+    }
+
+    @media (hover: hover) {
+        .sat-nav-link:hover::after,
+        .sat-nav-link:focus-visible::after {
+            opacity: 1;
+            transform: scaleX(1);
+        }
+        .sat-btn:hover {
+            transform: translateY(-1px);
+        }
+        .sat-btn:active {
+            transform: translateY(0);
+        }
+        .sat-card-interactive:hover {
+            border-color: #d4dcd4;
+            box-shadow: 0 14px 32px -18px rgba(36, 40, 36, 0.18);
+            transform: translateY(-2px);
+        }
+        .sat-row-interactive:hover {
+            background-color: #F7F5F0;
+            transform: translateX(2px);
+        }
+        .sat-filter-pill:hover {
+            border-color: #607D69;
+            color: #242824;
+        }
+        .sat-benefit-row:hover .sat-benefit-badge {
+            background-color: #344F40;
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+    }
+    .sat-benefit-badge {
+        transition: background-color 180ms ease, color 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
     }
     .tracker-admin-select { width: 100%; border: 1px solid #dfe5df; border-radius: 10px; background: #fff; padding: .7rem .8rem; color: #293d34; }
     .tracker-detail-timeline { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
@@ -137,9 +298,39 @@
     .dark .tracker-timeline li.is-latest { background: #1a261e; }
     @media (prefers-reduced-motion: reduce) {
         html:has(.sat-landing) { scroll-behavior: auto; }
+        .sat-hero-nav,
+        .sat-hero-eyebrow,
+        .sat-hero-title,
+        .sat-hero-copy,
+        .sat-hero-cta-primary,
+        .sat-hero-cta-secondary,
+        .sat-hero-meta,
+        .sat-hero-preview {
+            animation: none !important;
+            opacity: 1 !important;
+            transform: none !important;
+        }
         .sat-mobile-menu,
-        .sat-reveal { transition: none !important; }
-        .sat-js .sat-reveal:not(.is-visible) { opacity: 1; transform: none; }
+        .sat-reveal,
+        .sat-photo-reveal,
+        .sat-photo-reveal .sat-photo-img,
+        .sat-stagger-item,
+        .sat-nav-link,
+        .sat-nav-link::after,
+        .sat-btn,
+        .sat-card-interactive,
+        .sat-row-interactive,
+        .sat-filter-pill,
+        .sat-benefit-badge {
+            transition: none !important;
+        }
+        .sat-js .sat-reveal:not(.is-visible),
+        .sat-js .sat-photo-reveal:not(.is-visible),
+        .sat-js .sat-photo-reveal:not(.is-visible) .sat-photo-img,
+        .sat-js .sat-stagger:not(.is-visible) .sat-stagger-item {
+            opacity: 1 !important;
+            transform: none !important;
+        }
     }
     @media (max-width: 760px) {
         body { padding-bottom: env(safe-area-inset-bottom); }

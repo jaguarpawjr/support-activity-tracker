@@ -92,6 +92,9 @@ new class extends Component
     {
         return SupportActivity::query()
             ->where('is_active', true)
+            ->whereHas('availabilityPeriods', fn ($periods) => $periods
+                ->whereDate('available_from', '<=', $this->safeSelectedDate())
+                ->where(fn ($query) => $query->whereNull('available_until')->orWhereDate('available_until', '>=', $this->safeSelectedDate())))
             ->with(['responsibleUser'])
             ->with(['dailyActivities' => fn ($query) => $query
                 ->whereDate('activity_date', $this->safeSelectedDate())
@@ -104,9 +107,13 @@ new class extends Component
     public function activities(): Collection
     {
         return $this->allActivities()->filter(function (SupportActivity $activity): bool {
-            $status = $activity->dailyActivities->first()?->status ?? 'not_reported';
+            $day = $activity->dailyActivities->first();
 
-            return $this->filter === 'all' || $this->filter === $status;
+            return match ($this->filter) {
+                'pending', 'done' => $day?->status === $this->filter,
+                'not_reported' => $day?->updates->isEmpty() ?? true,
+                default => true,
+            };
         });
     }
 
@@ -114,14 +121,13 @@ new class extends Component
     public function metrics(): array
     {
         $activities = $this->allActivities();
-        $statuses = $activities->map(fn (SupportActivity $activity) => $activity->dailyActivities->first()?->status ?? 'not_reported');
 
         return [
             'total' => $activities->count(),
-            'pending' => $statuses->filter(fn ($status) => $status === 'pending')->count(),
-            'handover' => $statuses->filter(fn ($status) => $status === 'pending')->count(),
-            'done' => $statuses->filter(fn ($status) => $status === 'done')->count(),
-            'not_reported' => $statuses->filter(fn ($status) => $status === 'not_reported')->count(),
+            'pending' => $activities->filter(fn (SupportActivity $activity) => $activity->dailyActivities->first()?->status === 'pending')->count(),
+            'handover' => $activities->filter(fn (SupportActivity $activity) => $activity->dailyActivities->first()?->status === 'pending')->count(),
+            'done' => $activities->filter(fn (SupportActivity $activity) => $activity->dailyActivities->first()?->status === 'done')->count(),
+            'not_reported' => $activities->filter(fn (SupportActivity $activity) => $activity->dailyActivities->first()?->updates->isEmpty() ?? true)->count(),
         ];
     }
 
@@ -237,7 +243,7 @@ new class extends Component
                                 <p class="tracker-activity-description">Responsible: {{ $activity->responsibleUser?->name ?: 'Unassigned' }}</p>
                             </div>
                         </div>
-                        <span class="tracker-status status-{{ $state }}">{{ str($state)->replace('_', ' ')->title() }}</span>
+                        <span class="tracker-status status-{{ $latest ? $state : 'not_reported' }}">{{ $latest ? str($state)->replace('_', ' ')->title() : 'Not reported' }}</span>
                     </div>
 
                     @if ($latest)
@@ -267,7 +273,7 @@ new class extends Component
                         @endif
                         <a class="tracker-button tracker-button-quiet" href="{{ route('activities.detail', [$activity->id, $this->safeSelectedDate()]) }}" wire:navigate>View detail</a>
                         <button type="button" class="tracker-button {{ $state === 'pending' ? 'tracker-button-primary' : 'tracker-button-outline' }}" wire:click="openUpdate({{ $activity->id }})">
-                            {{ $state === 'not_reported' ? 'Add update' : 'Update activity' }}
+                            {{ $latest ? 'Update activity' : 'Add update' }}
                         </button>
                     </div>
                 </article>

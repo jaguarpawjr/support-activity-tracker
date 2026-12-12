@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\SupportActivity;
+use App\Models\DailyActivity;
 use App\Models\User;
 use Illuminate\Support\Facades\Validator;
 use Livewire\Attributes\Computed;
@@ -66,6 +67,9 @@ new class extends Component
 
         $query = SupportActivity::query()
             ->where('is_active', true)
+            ->whereHas('availabilityPeriods', fn ($periods) => $periods
+                ->whereDate('available_from', '<=', $date)
+                ->where(fn ($query) => $query->whereNull('available_until')->orWhereDate('available_until', '>=', $date)))
             ->with(['responsibleUser', 'dailyActivities' => fn ($query) => $query->whereDate('activity_date', $date)->with('updates')])
             ->when(trim($this->search) !== '', fn ($query) => $query->where(fn ($query) => $query->where('name', 'like', '%'.addcslashes(trim($this->search), '\\%_').'%')->orWhere('description', 'like', '%'.addcslashes(trim($this->search), '\\%_').'%')))
             ->when($this->responsibleFilter === 'unassigned', fn ($query) => $query->whereNull('responsible_user_id'))
@@ -78,7 +82,7 @@ new class extends Component
             )
             ->when(
                 $this->statusFilter === 'not_reported',
-                fn ($query) => $query->whereDoesntHave('dailyActivities', fn ($days) => $days->whereDate('activity_date', $date)),
+                fn ($query) => $query->whereDoesntHave('dailyActivities', fn ($days) => $days->whereDate('activity_date', $date)->whereHas('updates')),
             );
 
         if ($this->sort === 'status') {
@@ -120,7 +124,7 @@ new class extends Component
             @forelse ($this->rows as $activity)
                 @php($day = $activity->dailyActivities->first())
                 @php($latest = $day?->updates->first())
-                @php($status = $day?->status ?? 'not_reported')
+                @php($status = $latest ? $day->status : 'not_reported')
                 <article class="tracker-activity-card">
                     <div class="tracker-activity-main"><div class="tracker-activity-title"><span class="tracker-activity-marker {{ $status === 'done' ? 'marker-done' : ($status === 'pending' ? 'marker-pending' : '') }}">{{ $status === 'done' ? '✓' : ($status === 'pending' ? '!' : '·') }}</span><div><h3><a href="{{ route('activities.detail', [$activity->id, $this->safeDate()]) }}" wire:navigate>{{ $activity->name }}</a></h3>@if($activity->description)<p class="tracker-activity-description">{{ $activity->description }}</p>@endif</div></div><span class="tracker-status status-{{ $status }}">{{ str($status)->replace('_',' ')->title() }}</span></div>
                     <div class="tracker-latest-update"><span class="tracker-avatar">{{ $activity->responsibleUser ? str($activity->responsibleUser->name)->explode(' ')->map(fn($part)=>str($part)->substr(0,1))->take(2)->implode('') : '—' }}</span><p><strong>{{ $activity->responsibleUser?->name ?: 'Unassigned' }}</strong><br>{{ $latest ? 'Latest: '.$latest->remark.' · '.$latest->created_at->format('M j, Y · g:i A') : 'No update for this date' }}</p></div>

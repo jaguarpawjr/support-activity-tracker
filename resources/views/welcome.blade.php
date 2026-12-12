@@ -22,7 +22,7 @@
     </head>
     <body class="sat-landing sat-font min-h-screen bg-[#F7F5F0] text-[#242824] antialiased selection:bg-[#607D69]/20 selection:text-[#242824]">
         {{-- SECTION A: Navigation --}}
-        <header class="sticky top-0 z-50 border-b border-[#EAE8E1] bg-[#F7F5F0]/95 backdrop-blur-sm">
+        <header class="sat-hero-nav sticky top-0 z-50 border-b border-[#EAE8E1] bg-[#F7F5F0]/95 backdrop-blur-sm">
             <div class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 <a href="{{ route('home') }}" class="flex items-center gap-3 text-[#242824] transition-opacity hover:opacity-85">
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[#344F40] text-white shadow-xs">
@@ -34,22 +34,22 @@
                 </a>
 
                 <nav class="hidden items-center gap-8 text-sm font-medium text-[#7B817B] lg:flex" aria-label="Primary navigation">
-                    <a href="#features" class="transition-colors hover:text-[#242824]">Features</a>
-                    <a href="#how-it-works" class="transition-colors hover:text-[#242824]">How It Works</a>
-                    <a href="#benefits" class="transition-colors hover:text-[#242824]">Benefits</a>
-                    <a href="#about" class="transition-colors hover:text-[#242824]">About</a>
+                    <a href="#features" class="sat-nav-link hover:text-[#242824]">Features</a>
+                    <a href="#how-it-works" class="sat-nav-link hover:text-[#242824]">How It Works</a>
+                    <a href="#benefits" class="sat-nav-link hover:text-[#242824]">Benefits</a>
+                    <a href="#about" class="sat-nav-link hover:text-[#242824]">About</a>
                 </nav>
 
                 <div class="hidden items-center gap-3 lg:flex">
                     <a
                         href="{{ route('login') }}"
-                        class="rounded-lg px-3.5 py-2 text-sm font-medium text-[#242824] transition-colors hover:bg-[#EAE8E1]/60"
+                        class="sat-btn rounded-lg px-3.5 py-2 text-sm font-medium text-[#242824] hover:bg-[#EAE8E1]/60"
                     >
                         Sign In
                     </a>
                     <a
                         href="{{ auth()->check() ? route('dashboard') : route('login') }}"
-                        class="inline-flex items-center justify-center rounded-xl bg-[#344F40] px-4 py-2.5 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:bg-[#607D69] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#344F40]"
+                        class="sat-btn inline-flex items-center justify-center rounded-xl bg-[#344F40] px-4 py-2.5 text-sm font-semibold text-white shadow-xs hover:bg-[#607D69] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#344F40]"
                     >
                         Access Workspace
                     </a>
@@ -102,14 +102,14 @@
             {{-- SECTION B: Hero --}}
             <section class="border-b border-[#EAE8E1] py-14 sm:py-20 lg:py-24">
                 <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:px-8">
-                    <div class="sat-reveal is-visible lg:col-span-6">
-                        <p class="text-xs font-semibold tracking-[0.16em] text-[#607D69] uppercase">
+                    <div class="lg:col-span-6">
+                        <p class="sat-hero-eyebrow text-xs font-semibold tracking-[0.16em] text-[#607D69] uppercase">
                             APPLICATION SUPPORT OPERATIONS
                         </p>
-                        <h1 class="sat-display mt-4 text-4xl font-semibold tracking-tight text-[#242824] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
+                        <h1 class="sat-hero-title sat-display mt-4 text-4xl font-semibold tracking-tight text-[#242824] sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
                             Every task accounted for. Every handover connected.
                         </h1>
-                        <p class="mt-5 max-w-xl text-base leading-relaxed text-[#7B817B] sm:text-lg">
+                        <p class="sat-hero-copy mt-5 max-w-xl text-base leading-relaxed text-[#7B817B] sm:text-lg">
                             Bring your application support operations into one organized workspace. Track daily
                             activities, document progress, maintain accountability and ensure important information
                             never gets lost between shifts.
@@ -118,27 +118,27 @@
                         <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
                             <a
                                 href="{{ auth()->check() ? route('dashboard') : route('login') }}"
-                                class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#344F40] px-6 text-sm font-semibold text-white shadow-sm transition-all duration-200 hover:bg-[#607D69] sm:w-auto"
+                                class="sat-hero-cta-primary sat-btn inline-flex h-12 w-full items-center justify-center rounded-xl bg-[#344F40] px-6 text-sm font-semibold text-white shadow-sm hover:bg-[#607D69] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#344F40] sm:w-auto"
                             >
                                 Access Workspace
                             </a>
                             <a
                                 href="#features"
-                                class="inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#EAE8E1] bg-white px-6 text-sm font-semibold text-[#242824] transition-all duration-200 hover:border-[#607D69]/50 hover:bg-[#F7F5F0] sm:w-auto"
+                                class="sat-hero-cta-secondary sat-btn inline-flex h-12 w-full items-center justify-center rounded-xl border border-[#EAE8E1] bg-white px-6 text-sm font-semibold text-[#242824] hover:border-[#607D69]/50 hover:bg-[#F7F5F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#344F40] sm:w-auto"
                             >
                                 Explore Features
                             </a>
                         </div>
 
-                        <p class="mt-6 flex items-center gap-2 text-sm text-[#7B817B]">
+                        <p class="sat-hero-meta mt-6 flex items-center gap-2 text-sm text-[#7B817B]">
                             <span class="inline-block h-2 w-2 rounded-full bg-[#39845D]" aria-hidden="true"></span>
                             Built for visibility, accountability and operational continuity.
                         </p>
                     </div>
 
                     {{-- Right column: Realistic Workspace Showcase modeled after the mobile reference --}}
-                    <div class="sat-reveal is-visible lg:col-span-6" aria-label="Illustrative Support Activity Tracker workspace preview">
-                        <div class="rounded-3xl border border-[#EAE8E1] bg-white p-4 shadow-[0_20px_50px_-24px_rgba(36,40,36,0.18)] sm:p-6">
+                    <div class="sat-hero-preview lg:col-span-6" aria-label="Illustrative Support Activity Tracker workspace preview">
+                        <div class="sat-card-interactive rounded-3xl border border-[#EAE8E1] bg-white p-4 shadow-[0_20px_50px_-24px_rgba(36,40,36,0.18)] sm:p-6">
                             <div class="rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0] p-4 sm:p-5">
                                 {{-- Greeting & date header --}}
                                 <div class="flex flex-wrap items-start justify-between gap-3">
@@ -158,7 +158,7 @@
 
                                 {{-- Summary tiles (inspired by reference top tiles) --}}
                                 <div class="mt-4 grid grid-cols-2 gap-3">
-                                    <div class="rounded-2xl border border-[#EAE8E1] bg-white p-3.5 shadow-2xs">
+                                    <div class="sat-card-interactive rounded-2xl border border-[#EAE8E1] bg-white p-3.5 shadow-2xs">
                                         <p class="text-[10px] font-semibold tracking-wider text-[#7B817B] uppercase">
                                             Today's Activities
                                         </p>
@@ -167,7 +167,7 @@
                                             8 DONE · 3 PENDING
                                         </p>
                                     </div>
-                                    <div class="rounded-2xl border border-[#EAE8E1] bg-white p-3.5 shadow-2xs">
+                                    <div class="sat-card-interactive rounded-2xl border border-[#EAE8E1] bg-white p-3.5 shadow-2xs">
                                         <p class="text-[10px] font-semibold tracking-wider text-[#7B817B] uppercase">
                                             Needs Attention
                                         </p>
@@ -179,19 +179,19 @@
                                 </div>
 
                                 {{-- Filter pills --}}
-                                <div class="mt-4 flex flex-wrap items-center gap-1.5">
-                                    <span class="rounded-full bg-[#607D69] px-3 py-1 text-[11px] font-semibold text-white">ALL</span>
-                                    <span class="rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-[11px] font-medium text-[#7B817B]">PENDING</span>
-                                    <span class="rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-[11px] font-medium text-[#7B817B]">DONE</span>
-                                    <span class="rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-[11px] font-medium text-[#7B817B]">NOT REPORTED</span>
+                                <div class="mt-4 flex flex-wrap items-center gap-1.5" role="group" aria-label="Filter sample updates">
+                                    <button type="button" data-sat-filter="all" aria-pressed="true" class="sat-filter-pill rounded-full bg-[#607D69] px-3 py-1 text-[11px] font-semibold text-white">ALL</button>
+                                    <button type="button" data-sat-filter="pending" aria-pressed="false" class="sat-filter-pill rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-[11px] font-medium text-[#7B817B]">PENDING</button>
+                                    <button type="button" data-sat-filter="done" aria-pressed="false" class="sat-filter-pill rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-[11px] font-medium text-[#7B817B]">DONE</button>
+                                    <button type="button" data-sat-filter="not_reported" aria-pressed="false" class="sat-filter-pill rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-[11px] font-medium text-[#7B817B]">NOT REPORTED</button>
                                 </div>
 
                                 {{-- Activity list --}}
                                 <p class="mt-4 text-[10px] font-semibold tracking-[0.14em] text-[#7B817B] uppercase">
                                     RECENT UPDATES &amp; STATUS
                                 </p>
-                                <div class="mt-2 divide-y divide-[#EAE8E1] overflow-hidden rounded-2xl border border-[#EAE8E1] bg-white">
-                                    <div class="flex items-start justify-between gap-3 p-3.5">
+                                <div id="sat-preview-list" class="mt-2 divide-y divide-[#EAE8E1] overflow-hidden rounded-2xl border border-[#EAE8E1] bg-white">
+                                    <div data-sat-status="pending" class="sat-row-interactive flex items-start justify-between gap-3 p-3.5">
                                         <div class="flex min-w-0 items-start gap-3">
                                             <div class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F7F5F0] text-xs font-semibold text-[#344F40]">
                                                 AM
@@ -211,7 +211,7 @@
                                         </span>
                                     </div>
 
-                                    <div class="flex items-start justify-between gap-3 p-3.5">
+                                    <div data-sat-status="done" class="sat-row-interactive flex items-start justify-between gap-3 p-3.5">
                                         <div class="flex min-w-0 items-start gap-3">
                                             <div class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F7F5F0] text-xs font-semibold text-[#344F40]">
                                                 DO
@@ -229,7 +229,7 @@
                                         </span>
                                     </div>
 
-                                    <div class="flex items-start justify-between gap-3 p-3.5">
+                                    <div data-sat-status="done" class="sat-row-interactive flex items-start justify-between gap-3 p-3.5">
                                         <div class="flex min-w-0 items-start gap-3">
                                             <div class="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F7F5F0] text-xs font-semibold text-[#344F40]">
                                                 KB
@@ -246,10 +246,14 @@
                                             Done
                                         </span>
                                     </div>
+
+                                    <div id="sat-preview-empty" class="hidden p-4 text-center text-xs text-[#7B817B]">
+                                        All scheduled shift checks have been reported for this sample window.
+                                    </div>
                                 </div>
 
                                 {{-- Handover notification --}}
-                                <div class="mt-3 flex items-start gap-3 rounded-2xl border border-[#607D69]/30 bg-white p-3.5">
+                                <div class="sat-card-interactive mt-3 flex items-start gap-3 rounded-2xl border border-[#607D69]/30 bg-white p-3.5">
                                     <span class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#607D69]/15 text-[#344F40]" aria-hidden="true">
                                         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
                                             <path d="M7 17L17 7M17 7H9M17 7v8" />
@@ -276,21 +280,50 @@
             {{-- SECTION C: Value Proposition --}}
             <section id="about" class="sat-anchor border-b border-[#EAE8E1] bg-white py-16 sm:py-24">
                 <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-                    <div class="sat-reveal max-w-2xl">
-                        <p class="text-xs font-semibold tracking-[0.14em] text-[#607D69] uppercase">
-                            WHY IT MATTERS
-                        </p>
-                        <h2 class="sat-display mt-3 text-3xl font-semibold tracking-tight text-[#242824] sm:text-4xl">
-                            Support operations deserve more than scattered updates.
-                        </h2>
-                        <p class="mt-4 text-base leading-relaxed text-[#7B817B]">
-                            When operational activities are spread across messages, spreadsheets and individual notes,
-                            visibility becomes difficult and handovers become unreliable.
-                        </p>
+                    <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                        <div class="sat-reveal lg:col-span-6">
+                            <p class="text-xs font-semibold tracking-[0.14em] text-[#607D69] uppercase">
+                                WHY IT MATTERS
+                            </p>
+                            <h2 class="sat-display mt-3 text-3xl font-semibold tracking-tight text-[#242824] sm:text-4xl">
+                                Support operations deserve more than scattered updates.
+                            </h2>
+                            <p class="mt-4 text-base leading-relaxed text-[#7B817B]">
+                                When operational activities are spread across messages, spreadsheets and individual notes,
+                                visibility becomes difficult and handovers become unreliable.
+                            </p>
+                        </div>
+
+                        <div class="sat-photo-reveal lg:col-span-6" style="--sat-delay: 100ms;">
+                            <figure class="overflow-hidden rounded-3xl border border-[#EAE8E1] bg-[#F7F5F0] p-2 shadow-xs">
+                                <div class="relative aspect-[3/2] overflow-hidden rounded-2xl bg-[#EAE8E1]/50">
+                                    <picture>
+                                        <source
+                                            type="image/webp"
+                                            srcset="/images/landing/team-collaboration-640.webp 640w, /images/landing/team-collaboration-1080.webp 1080w"
+                                            sizes="(min-width: 1024px) 520px, 100vw"
+                                        />
+                                        <img
+                                            src="/images/landing/team-collaboration-1080.jpg"
+                                            alt="Application support engineers collaborating around laptops at a shared workspace table"
+                                            width="1080"
+                                            height="720"
+                                            loading="lazy"
+                                            decoding="async"
+                                            class="sat-photo-img h-full w-full object-cover"
+                                        />
+                                    </picture>
+                                    <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#242824]/5" aria-hidden="true"></div>
+                                </div>
+                                <figcaption class="px-3 pt-2.5 pb-1 text-xs text-[#7B817B]">
+                                    Shared daily context keeps engineers and shift leads aligned without chasing status threads.
+                                </figcaption>
+                            </figure>
+                        </div>
                     </div>
 
-                    <div class="sat-reveal mt-12 grid grid-cols-1 gap-10 border-t border-[#EAE8E1] pt-10 md:grid-cols-3 md:gap-8">
-                        <div class="flex flex-col">
+                    <div class="sat-stagger mt-12 grid grid-cols-1 gap-10 border-t border-[#EAE8E1] pt-10 md:grid-cols-3 md:gap-8" style="--sat-stagger-step: 85ms;">
+                        <div class="sat-stagger-item flex flex-col" style="--sat-index: 0;">
                             <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0] text-[#344F40]">
                                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <rect x="3" y="4" width="7" height="7" rx="1.5" />
@@ -309,7 +342,7 @@
                             </p>
                         </div>
 
-                        <div class="flex flex-col">
+                        <div class="sat-stagger-item flex flex-col" style="--sat-index: 1;">
                             <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0] text-[#344F40]">
                                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Z" />
@@ -327,7 +360,7 @@
                             </p>
                         </div>
 
-                        <div class="flex flex-col">
+                        <div class="sat-stagger-item flex flex-col" style="--sat-index: 2;">
                             <div class="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0] text-[#344F40]">
                                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <path d="M7 7h10v10" />
@@ -362,8 +395,8 @@
 
                     <div class="mt-14 space-y-16 lg:space-y-24">
                         {{-- FEATURE 1: Daily Activity Tracking (Text left, Activity list visual right) --}}
-                        <div class="sat-reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                            <div class="lg:col-span-5">
+                        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                            <div class="sat-reveal lg:col-span-5">
                                 <span class="inline-flex items-center rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-xs font-semibold text-[#607D69]">
                                     Feature 01 · Daily Activity Tracking
                                 </span>
@@ -386,8 +419,8 @@
                                 </ul>
                             </div>
 
-                            <div class="lg:col-span-7">
-                                <div class="rounded-3xl border border-[#EAE8E1] bg-white p-5 shadow-xs sm:p-6">
+                            <div class="sat-reveal lg:col-span-7" style="--sat-delay: 100ms;">
+                                <div class="sat-card-interactive rounded-3xl border border-[#EAE8E1] bg-white p-5 shadow-xs sm:p-6">
                                     <div class="flex items-center justify-between border-b border-[#EAE8E1] pb-3.5">
                                         <div>
                                             <p class="text-[11px] font-semibold tracking-wider text-[#7B817B] uppercase">Today's Checklist</p>
@@ -396,8 +429,8 @@
                                         <span class="rounded-full bg-[#F7F5F0] px-3 py-1 text-xs font-medium text-[#7B817B]">3 shown</span>
                                     </div>
 
-                                    <div class="mt-4 space-y-3">
-                                        <div class="flex items-center justify-between gap-4 rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0]/60 px-4 py-3.5">
+                                    <div class="sat-stagger mt-4 space-y-3" style="--sat-stagger-step: 80ms;">
+                                        <div class="sat-stagger-item sat-row-interactive flex items-center justify-between gap-4 rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0]/60 px-4 py-3.5" style="--sat-index: 0;">
                                             <div class="flex items-center gap-3">
                                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#39845D]/15 text-xs font-bold text-[#39845D]">✓</span>
                                                 <div>
@@ -408,7 +441,7 @@
                                             <span class="shrink-0 rounded-full bg-[#39845D]/12 px-3 py-1 text-xs font-semibold text-[#2A6646]">Done</span>
                                         </div>
 
-                                        <div class="flex items-center justify-between gap-4 rounded-2xl border border-[#D99A42]/40 bg-white px-4 py-3.5 shadow-2xs">
+                                        <div class="sat-stagger-item sat-row-interactive flex items-center justify-between gap-4 rounded-2xl border border-[#D99A42]/40 bg-white px-4 py-3.5 shadow-2xs" style="--sat-index: 1;">
                                             <div class="flex items-center gap-3">
                                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#D99A42]/15 text-xs font-bold text-[#D99A42]">!</span>
                                                 <div>
@@ -419,7 +452,7 @@
                                             <span class="shrink-0 rounded-full bg-[#D99A42]/15 px-3 py-1 text-xs font-semibold text-[#9C661A]">Pending</span>
                                         </div>
 
-                                        <div class="flex items-center justify-between gap-4 rounded-2xl border border-[#EAE8E1] bg-white px-4 py-3.5">
+                                        <div class="sat-stagger-item sat-row-interactive flex items-center justify-between gap-4 rounded-2xl border border-[#EAE8E1] bg-white px-4 py-3.5" style="--sat-index: 2;">
                                             <div class="flex items-center gap-3">
                                                 <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#EAE8E1] text-xs font-bold text-[#7B817B]">·</span>
                                                 <div>
@@ -435,16 +468,16 @@
                         </div>
 
                         {{-- FEATURE 2: Team Accountability (Timeline visual left, Text right) --}}
-                        <div class="sat-reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                            <div class="order-2 lg:order-1 lg:col-span-7">
-                                <div class="rounded-3xl border border-[#EAE8E1] bg-white p-5 shadow-xs sm:p-6">
+                        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                            <div class="sat-reveal order-2 lg:order-1 lg:col-span-7" style="--sat-delay: 80ms;">
+                                <div class="sat-card-interactive rounded-3xl border border-[#EAE8E1] bg-white p-5 shadow-xs sm:p-6">
                                     <div class="mb-4 flex items-center justify-between">
                                         <p class="text-xs font-semibold tracking-wider text-[#7B817B] uppercase">Attributed Update Stream</p>
                                         <span class="text-xs font-medium text-[#607D69]">Actor &amp; Timestamp Locked</span>
                                     </div>
 
-                                    <ol class="relative ml-3 space-y-5 border-l border-[#EAE8E1] pl-6">
-                                        <li class="relative">
+                                    <ol class="sat-stagger relative ml-3 space-y-5 border-l border-[#EAE8E1] pl-6" style="--sat-stagger-step: 95ms;">
+                                        <li class="sat-stagger-item relative" style="--sat-index: 0;">
                                             <span class="absolute -left-[31px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-[#D99A42] shadow-2xs"></span>
                                             <div class="flex flex-wrap items-center justify-between gap-2">
                                                 <div class="flex items-center gap-2.5">
@@ -458,7 +491,7 @@
                                             </p>
                                         </li>
 
-                                        <li class="relative">
+                                        <li class="sat-stagger-item relative" style="--sat-index: 1;">
                                             <span class="absolute -left-[31px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-[#D99A42] shadow-2xs"></span>
                                             <div class="flex flex-wrap items-center justify-between gap-2">
                                                 <div class="flex items-center gap-2.5">
@@ -472,7 +505,7 @@
                                             </p>
                                         </li>
 
-                                        <li class="relative">
+                                        <li class="sat-stagger-item relative" style="--sat-index: 2;">
                                             <span class="absolute -left-[31px] top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-white bg-[#39845D] shadow-2xs"></span>
                                             <div class="flex flex-wrap items-center justify-between gap-2">
                                                 <div class="flex items-center gap-2.5">
@@ -489,7 +522,7 @@
                                 </div>
                             </div>
 
-                            <div class="order-1 lg:order-2 lg:col-span-5">
+                            <div class="sat-reveal order-1 lg:order-2 lg:col-span-5">
                                 <span class="inline-flex items-center rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-xs font-semibold text-[#607D69]">
                                     Feature 02 · Team Accountability
                                 </span>
@@ -507,9 +540,9 @@
                             </div>
                         </div>
 
-                        {{-- FEATURE 3: Seamless Handovers (Text left, Focused handover visual right) --}}
-                        <div class="sat-reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                            <div class="lg:col-span-5">
+                        {{-- FEATURE 3: Seamless Handovers (Text left, Selective photograph + Focused handover visual right) --}}
+                        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                            <div class="sat-reveal lg:col-span-5">
                                 <span class="inline-flex items-center rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-xs font-semibold text-[#607D69]">
                                     Feature 03 · Seamless Handovers
                                 </span>
@@ -520,41 +553,79 @@
                                     Carry unresolved activities forward with their previous updates and context intact,
                                     so the next person knows exactly where to continue.
                                 </p>
+                                <ul class="mt-6 space-y-2.5 text-sm text-[#242824]">
+                                    <li class="flex items-center gap-2.5">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-[#D99A42]" aria-hidden="true"></span>
+                                        Pending tasks carry forward automatically across shifts
+                                    </li>
+                                    <li class="flex items-center gap-2.5">
+                                        <span class="h-1.5 w-1.5 rounded-full bg-[#607D69]" aria-hidden="true"></span>
+                                        Prior remarks remain visible without manual copy-paste
+                                    </li>
+                                </ul>
                             </div>
 
                             <div class="lg:col-span-7">
-                                <div class="rounded-3xl border border-[#EAE8E1] bg-white p-5 shadow-xs sm:p-6">
-                                    <div class="rounded-2xl border border-[#D99A42]/35 bg-[#F7F5F0] p-4 sm:p-5">
-                                        <div class="flex flex-wrap items-center justify-between gap-2">
-                                            <div class="flex items-center gap-2">
-                                                <span class="rounded-md bg-[#344F40] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-white uppercase">
-                                                    Handover Active
-                                                </span>
-                                                <span class="text-xs font-medium text-[#7B817B]">Unresolved task</span>
+                                <div class="grid grid-cols-1 gap-4 sm:grid-cols-12 sm:items-stretch">
+                                    <div class="sat-photo-reveal sm:col-span-5" style="--sat-delay: 60ms;">
+                                        <figure class="flex h-full flex-col overflow-hidden rounded-3xl border border-[#EAE8E1] bg-white p-2 shadow-xs">
+                                            <div class="relative aspect-[3/4] flex-1 overflow-hidden rounded-2xl bg-[#F7F5F0]">
+                                                <picture>
+                                                    <source
+                                                        type="image/webp"
+                                                        srcset="/images/landing/shift-review-540.webp 540w, /images/landing/shift-review-900.webp 900w"
+                                                        sizes="(min-width: 1024px) 260px, (min-width: 640px) 40vw, 100vw"
+                                                    />
+                                                    <img
+                                                        src="/images/landing/shift-review-900.jpg"
+                                                        alt="Two technical specialists reviewing operational notes together on a laptop in a modern office"
+                                                        width="900"
+                                                        height="1200"
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        class="sat-photo-img h-full w-full object-cover object-top"
+                                                    />
+                                                </picture>
+                                                <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#242824]/5" aria-hidden="true"></div>
                                             </div>
-                                            <span class="rounded-full bg-[#D99A42]/15 px-2.5 py-0.5 text-xs font-semibold text-[#9C661A]">
-                                                Pending
-                                            </span>
-                                        </div>
+                                        </figure>
+                                    </div>
 
-                                        <h4 class="sat-display mt-3 text-lg font-semibold text-[#242824]">
-                                            Partner Settlement File Sync
-                                        </h4>
+                                    <div class="sat-reveal sm:col-span-7" style="--sat-delay: 140ms;">
+                                        <div class="sat-card-interactive flex h-full flex-col justify-center rounded-3xl border border-[#EAE8E1] bg-white p-5 shadow-xs sm:p-6">
+                                            <div class="rounded-2xl border border-[#D99A42]/35 bg-[#F7F5F0] p-4 sm:p-5">
+                                                <div class="flex flex-wrap items-center justify-between gap-2">
+                                                    <div class="flex items-center gap-2">
+                                                        <span class="rounded-md bg-[#344F40] px-2 py-0.5 text-[10px] font-semibold tracking-wider text-white uppercase">
+                                                            Handover Active
+                                                        </span>
+                                                        <span class="text-xs font-medium text-[#7B817B]">Unresolved task</span>
+                                                    </div>
+                                                    <span class="rounded-full bg-[#D99A42]/15 px-2.5 py-0.5 text-xs font-semibold text-[#9C661A]">
+                                                        Pending
+                                                    </span>
+                                                </div>
 
-                                        <div class="mt-4 space-y-2.5 rounded-xl border border-[#EAE8E1] bg-white p-3.5">
-                                            <p class="text-[11px] font-semibold tracking-wider text-[#7B817B] uppercase">
-                                                Previous Remark Preserved
-                                            </p>
-                                            <p class="text-sm leading-relaxed text-[#242824]">
-                                                "SFTP export timed out at 07:30. Re-queued batch #108; vendor support
-                                                confirming checksum before afternoon run."
-                                            </p>
-                                            <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE8E1] pt-2.5 text-xs text-[#7B817B]">
-                                                <span class="flex items-center gap-2 font-medium text-[#242824]">
-                                                    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#607D69]/15 text-[10px] font-semibold text-[#344F40]">DO</span>
-                                                    Last updated by Daniel Owusu
-                                                </span>
-                                                <span>11:40 AM · Context ready for next shift</span>
+                                                <h4 class="sat-display mt-3 text-lg font-semibold text-[#242824]">
+                                                    Partner Settlement File Sync
+                                                </h4>
+
+                                                <div class="mt-4 space-y-2.5 rounded-xl border border-[#EAE8E1] bg-white p-3.5">
+                                                    <p class="text-[11px] font-semibold tracking-wider text-[#7B817B] uppercase">
+                                                        Previous Remark Preserved
+                                                    </p>
+                                                    <p class="text-sm leading-relaxed text-[#242824]">
+                                                        "SFTP export timed out at 07:30. Re-queued batch #108; vendor support
+                                                        confirming checksum before afternoon run."
+                                                    </p>
+                                                    <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#EAE8E1] pt-2.5 text-xs text-[#7B817B]">
+                                                        <span class="flex items-center gap-2 font-medium text-[#242824]">
+                                                            <span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#607D69]/15 text-[10px] font-semibold text-[#344F40]">DO</span>
+                                                            Last updated by Daniel Owusu
+                                                        </span>
+                                                        <span>11:40 AM · Context ready for next shift</span>
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -563,9 +634,9 @@
                         </div>
 
                         {{-- FEATURE 4: Operational Reporting (Reporting metrics visual left, Text right) --}}
-                        <div class="sat-reveal grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-                            <div class="order-2 lg:order-1 lg:col-span-7">
-                                <div class="rounded-3xl border border-[#EAE8E1] bg-white p-5 shadow-xs sm:p-6">
+                        <div class="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+                            <div class="sat-reveal order-2 lg:order-1 lg:col-span-7" style="--sat-delay: 80ms;">
+                                <div class="sat-card-interactive rounded-3xl border border-[#EAE8E1] bg-white p-5 shadow-xs sm:p-6">
                                     <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#EAE8E1] pb-4">
                                         <div>
                                             <p class="text-[11px] font-semibold tracking-wider text-[#7B817B] uppercase">
@@ -580,16 +651,16 @@
                                         </span>
                                     </div>
 
-                                    <div class="mt-4 grid grid-cols-3 gap-3">
-                                        <div class="rounded-2xl bg-[#F7F5F0] p-3.5">
+                                    <div class="sat-stagger mt-4 grid grid-cols-3 gap-3" style="--sat-stagger-step: 75ms;">
+                                        <div class="sat-stagger-item rounded-2xl bg-[#F7F5F0] p-3.5" style="--sat-index: 0;">
                                             <p class="text-[11px] font-medium text-[#7B817B]">Total Logged</p>
                                             <p class="sat-display mt-1 text-2xl font-semibold text-[#242824]">248</p>
                                         </div>
-                                        <div class="rounded-2xl bg-[#F7F5F0] p-3.5">
+                                        <div class="sat-stagger-item rounded-2xl bg-[#F7F5F0] p-3.5" style="--sat-index: 1;">
                                             <p class="text-[11px] font-medium text-[#7B817B]">Completed</p>
                                             <p class="sat-display mt-1 text-2xl font-semibold text-[#39845D]">86%</p>
                                         </div>
-                                        <div class="rounded-2xl bg-[#F7F5F0] p-3.5">
+                                        <div class="sat-stagger-item rounded-2xl bg-[#F7F5F0] p-3.5" style="--sat-index: 2;">
                                             <p class="text-[11px] font-medium text-[#7B817B]">Pending</p>
                                             <p class="sat-display mt-1 text-2xl font-semibold text-[#D99A42]">14%</p>
                                         </div>
@@ -608,7 +679,7 @@
                                 </div>
                             </div>
 
-                            <div class="order-1 lg:order-2 lg:col-span-5">
+                            <div class="sat-reveal order-1 lg:order-2 lg:col-span-5">
                                 <span class="inline-flex items-center rounded-full border border-[#EAE8E1] bg-white px-3 py-1 text-xs font-semibold text-[#607D69]">
                                     Feature 04 · Operational Reporting
                                 </span>
@@ -637,11 +708,11 @@
                         </h2>
                     </div>
 
-                    <div class="sat-reveal relative mt-12">
+                    <div class="relative mt-12">
                         <div class="pointer-events-none absolute top-6 right-12 left-12 hidden h-px bg-[#EAE8E1] lg:block" aria-hidden="true"></div>
 
-                        <ol class="grid grid-cols-1 gap-8 border-l border-[#EAE8E1] pl-6 lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:pl-0">
-                            <li class="relative">
+                        <ol class="sat-stagger grid grid-cols-1 gap-8 border-l border-[#EAE8E1] pl-6 lg:grid-cols-4 lg:gap-8 lg:border-l-0 lg:pl-0" style="--sat-stagger-step: 90ms;">
+                            <li class="sat-stagger-item relative" style="--sat-index: 0;">
                                 <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0] text-sm font-semibold text-[#344F40]">
                                     01
                                 </span>
@@ -651,7 +722,7 @@
                                 </p>
                             </li>
 
-                            <li class="relative">
+                            <li class="sat-stagger-item relative" style="--sat-index: 1;">
                                 <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0] text-sm font-semibold text-[#344F40]">
                                     02
                                 </span>
@@ -661,7 +732,7 @@
                                 </p>
                             </li>
 
-                            <li class="relative">
+                            <li class="sat-stagger-item relative" style="--sat-index: 2;">
                                 <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#EAE8E1] bg-[#F7F5F0] text-sm font-semibold text-[#344F40]">
                                     03
                                 </span>
@@ -671,7 +742,7 @@
                                 </p>
                             </li>
 
-                            <li class="relative">
+                            <li class="sat-stagger-item relative" style="--sat-index: 3;">
                                 <span class="inline-flex h-12 w-12 items-center justify-center rounded-2xl border border-[#607D69]/35 bg-[#344F40] text-sm font-semibold text-white">
                                     04
                                 </span>
@@ -709,8 +780,8 @@
                         </div>
                     </div>
 
-                    <div class="sat-reveal lg:col-span-7">
-                        <div class="rounded-3xl border border-[#EAE8E1] bg-white p-6 shadow-xs sm:p-8">
+                    <div class="sat-reveal lg:col-span-7" style="--sat-delay: 80ms;">
+                        <div class="sat-card-interactive rounded-3xl border border-[#EAE8E1] bg-white p-6 shadow-xs sm:p-8">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#EAE8E1] pb-4">
                                 <div>
                                     <p class="text-[11px] font-semibold tracking-wider text-[#607D69] uppercase">
@@ -725,8 +796,8 @@
                                 </span>
                             </div>
 
-                            <ol class="relative mt-6 ml-3 space-y-6 border-l-2 border-[#EAE8E1] pl-6">
-                                <li class="relative">
+                            <ol class="sat-stagger relative mt-6 ml-3 space-y-6 border-l-2 border-[#EAE8E1] pl-6" style="--sat-stagger-step: 100ms;">
+                                <li class="sat-stagger-item relative" style="--sat-index: 0;">
                                     <span class="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-4 border-white bg-[#D99A42] ring-1 ring-[#D99A42]/40"></span>
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <p class="text-sm font-semibold text-[#242824]">
@@ -743,7 +814,7 @@
                                     </p>
                                 </li>
 
-                                <li class="relative">
+                                <li class="sat-stagger-item relative" style="--sat-index: 1;">
                                     <span class="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-4 border-white bg-[#D99A42] ring-1 ring-[#D99A42]/40"></span>
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <p class="text-sm font-semibold text-[#242824]">
@@ -760,7 +831,7 @@
                                     </p>
                                 </li>
 
-                                <li class="relative">
+                                <li class="sat-stagger-item relative" style="--sat-index: 2;">
                                     <span class="absolute -left-[33px] top-1 h-4 w-4 rounded-full border-4 border-white bg-[#39845D] ring-1 ring-[#39845D]/40"></span>
                                     <div class="flex flex-wrap items-center justify-between gap-2">
                                         <p class="text-sm font-semibold text-[#242824]">
@@ -784,22 +855,48 @@
 
             {{-- SECTION G: Benefits --}}
             <section id="benefits" class="sat-anchor border-b border-[#EAE8E1] bg-white py-16 sm:py-24">
-                <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-                    <div class="sat-reveal lg:col-span-5">
-                        <p class="text-xs font-semibold tracking-[0.14em] text-[#607D69] uppercase">
-                            OPERATIONAL OUTCOMES
-                        </p>
-                        <h2 class="sat-display mt-3 text-3xl font-semibold tracking-tight text-[#242824] sm:text-4xl">
-                            Better visibility. More accountable teams. Smoother operations.
-                        </h2>
-                        <p class="mt-4 text-base leading-relaxed text-[#7B817B]">
-                            Replace ad-hoc status updates with a dependable daily rhythm that serves support engineers,
-                            shift leads, and operations managers alike.
-                        </p>
+                <div class="mx-auto grid max-w-6xl grid-cols-1 items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+                    <div class="lg:col-span-5">
+                        <div class="sat-reveal">
+                            <p class="text-xs font-semibold tracking-[0.14em] text-[#607D69] uppercase">
+                                OPERATIONAL OUTCOMES
+                            </p>
+                            <h2 class="sat-display mt-3 text-3xl font-semibold tracking-tight text-[#242824] sm:text-4xl">
+                                Better visibility. More accountable teams. Smoother operations.
+                            </h2>
+                            <p class="mt-4 text-base leading-relaxed text-[#7B817B]">
+                                Replace ad-hoc status updates with a dependable daily rhythm that serves support engineers,
+                                shift leads, and operations managers alike.
+                            </p>
+                        </div>
+
+                        <div class="sat-photo-reveal mt-8" style="--sat-delay: 110ms;">
+                            <figure class="overflow-hidden rounded-3xl border border-[#EAE8E1] bg-[#F7F5F0] p-2 shadow-xs">
+                                <div class="relative aspect-[4/3] overflow-hidden rounded-2xl bg-[#EAE8E1]/50">
+                                    <picture>
+                                        <source
+                                            type="image/webp"
+                                            srcset="/images/landing/operations-coordination-640.webp 640w, /images/landing/operations-coordination-960.webp 960w"
+                                            sizes="(min-width: 1024px) 430px, 100vw"
+                                        />
+                                        <img
+                                            src="/images/landing/operations-coordination-960.jpg"
+                                            alt="Support operations colleagues coordinating around a laptop during a team review"
+                                            width="960"
+                                            height="720"
+                                            loading="lazy"
+                                            decoding="async"
+                                            class="sat-photo-img h-full w-full object-cover object-top"
+                                        />
+                                    </picture>
+                                    <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-[#242824]/5" aria-hidden="true"></div>
+                                </div>
+                            </figure>
+                        </div>
                     </div>
 
-                    <div class="sat-reveal lg:col-span-7">
-                        <ul class="divide-y divide-[#EAE8E1] border-t border-b border-[#EAE8E1]">
+                    <div class="lg:col-span-7">
+                        <ul class="sat-stagger divide-y divide-[#EAE8E1] border-t border-b border-[#EAE8E1]" style="--sat-stagger-step: 60ms;">
                             @foreach ([
                                 'Less uncertainty during shift changes.',
                                 'Clear responsibility for operational tasks.',
@@ -808,8 +905,8 @@
                                 'Easier management reporting.',
                                 'A centralized source of operational information.',
                             ] as $benefit)
-                                <li class="flex items-center gap-4 py-5">
-                                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#607D69]/15 text-[#344F40]" aria-hidden="true">
+                                <li class="sat-stagger-item sat-benefit-row flex items-center gap-4 py-5" style="--sat-index: {{ $loop->index }};">
+                                    <span class="sat-benefit-badge flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#607D69]/15 text-[#344F40]" aria-hidden="true">
                                         <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
                                             <path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 0 1 .143 1.052l-8 10.5a.75.75 0 0 1-1.127.075l-4.5-4.5a.75.75 0 0 1 1.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 0 1 1.05-.143Z" clip-rule="evenodd" />
                                         </svg>
@@ -838,7 +935,7 @@
                         <div class="mt-8 flex justify-center">
                             <a
                                 href="{{ route('login') }}"
-                                class="inline-flex h-12 w-full items-center justify-center rounded-xl bg-white px-7 text-sm font-semibold text-[#344F40] shadow-xs transition-all duration-200 hover:bg-[#F7F5F0] sm:w-auto"
+                                class="sat-btn inline-flex h-12 w-full items-center justify-center rounded-xl bg-white px-7 text-sm font-semibold text-[#344F40] shadow-xs hover:bg-[#F7F5F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:w-auto"
                             >
                                 Access Your Workspace
                             </a>
@@ -866,9 +963,9 @@
 
                 <div class="flex flex-col items-start gap-4 md:items-end">
                     <nav class="flex flex-wrap items-center gap-6 text-sm font-medium text-[#7B817B]" aria-label="Footer navigation">
-                        <a href="#features" class="transition-colors hover:text-[#242824]">Features</a>
-                        <a href="#about" class="transition-colors hover:text-[#242824]">About</a>
-                        <a href="{{ route('login') }}" class="font-semibold text-[#344F40] transition-colors hover:text-[#607D69]">Sign In</a>
+                        <a href="#features" class="sat-nav-link hover:text-[#242824]">Features</a>
+                        <a href="#about" class="sat-nav-link hover:text-[#242824]">About</a>
+                        <a href="{{ route('login') }}" class="sat-nav-link font-semibold text-[#344F40] hover:text-[#607D69]">Sign In</a>
                     </nav>
                     <p class="text-xs text-[#7B817B]">
                         &copy; {{ date('Y') }} Support Activity Tracker. All rights reserved.
@@ -908,11 +1005,48 @@
                     });
                 }
 
+                const filterButtons = document.querySelectorAll('[data-sat-filter]');
+                const previewRows = document.querySelectorAll('#sat-preview-list [data-sat-status]');
+                const previewEmpty = document.getElementById('sat-preview-empty');
+
+                if (filterButtons.length && previewRows.length) {
+                    const activeClasses = ['bg-[#607D69]', 'font-semibold', 'text-white'];
+                    const inactiveClasses = ['border', 'border-[#EAE8E1]', 'bg-white', 'font-medium', 'text-[#7B817B]'];
+
+                    filterButtons.forEach((button) => {
+                        button.addEventListener('click', () => {
+                            const selected = button.dataset.satFilter;
+
+                            filterButtons.forEach((btn) => {
+                                const isActive = btn === button;
+                                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                                activeClasses.forEach((cls) => btn.classList.toggle(cls, isActive));
+                                inactiveClasses.forEach((cls) => btn.classList.toggle(cls, !isActive));
+                            });
+
+                            let visibleCount = 0;
+                            previewRows.forEach((row) => {
+                                const matches = selected === 'all' || row.dataset.satStatus === selected;
+                                row.classList.toggle('hidden', !matches);
+                                if (matches) {
+                                    visibleCount += 1;
+                                }
+                            });
+
+                            if (previewEmpty) {
+                                previewEmpty.classList.toggle('hidden', visibleCount > 0);
+                            }
+                        });
+                    });
+                }
+
                 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-                const reveals = document.querySelectorAll('.sat-reveal:not(.is-visible)');
+                const revealTargets = document.querySelectorAll(
+                    '.sat-reveal:not(.is-visible), .sat-photo-reveal:not(.is-visible), .sat-stagger:not(.is-visible)',
+                );
 
                 if (reducedMotion || !('IntersectionObserver' in window)) {
-                    reveals.forEach((el) => el.classList.add('is-visible'));
+                    revealTargets.forEach((el) => el.classList.add('is-visible'));
                     return;
                 }
 
@@ -925,10 +1059,10 @@
                             }
                         });
                     },
-                    { threshold: 0.12, rootMargin: '0px 0px -32px 0px' },
+                    { threshold: 0.06, rootMargin: '0px 0px -24px 0px' },
                 );
 
-                reveals.forEach((el) => observer.observe(el));
+                revealTargets.forEach((el) => observer.observe(el));
             })();
         </script>
     </body>

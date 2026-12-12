@@ -4,6 +4,7 @@ use App\Models\DailyActivity;
 use App\Models\SupportActivity;
 use App\Models\User;
 use App\Services\ActivityUpdateService;
+use App\Services\SupportActivityCarryForwardService;
 use Illuminate\Support\Carbon;
 use Livewire\Livewire;
 
@@ -89,6 +90,7 @@ test('daily updates record the authenticated actor and server timestamp as immut
 });
 
 test('daily dashboard displays reported and not reported activities for the selected date', function () {
+    Carbon::setTestNow('2026-12-10 09:00:00');
     $member = User::factory()->create();
     $reported = SupportActivity::create(['name' => 'Check overnight alerts', 'is_active' => true]);
     SupportActivity::create(['name' => 'Prepare release notes', 'is_active' => true]);
@@ -112,6 +114,7 @@ test('daily dashboard displays reported and not reported activities for the sele
         ->assertSee('Alerts reviewed; all clear.')
         ->assertSee('Prepare release notes')
         ->assertSee('Not reported');
+    Carbon::setTestNow();
 });
 
 test('history filters reject reversed, future, or overlong ranges', function () {
@@ -288,4 +291,159 @@ test('activity detail renders a chronological timeline and refuses inactive defi
 
     $inactive = SupportActivity::create(['name' => 'Inactive timeline', 'is_active' => false]);
     $this->get(route('activities.detail', [$inactive->id, '2026-12-11']))->assertNotFound();
+});
+
+test('carry-forward copies only pending activities and is idempotent', function () {
+    Carbon::setTestNow('2026-12-10 09:00:00');
+    $assignee = User::factory()->create();
+    $pending = SupportActivity::create([
+        'name' => 'Pending carry-forward',
+        'is_active' => true,
+        'responsible_user_id' => $assignee->id,
+    ]);
+    $done = SupportActivity::create(['name' => 'Completed activity', 'is_active' => true]);
+    $inactive = SupportActivity::create(['name' => 'Inactive pending activity', 'is_active' => false]);
+    DailyActivity::create([
+        'support_activity_id' => $pending->id,
+        'activity_date' => '2026-12-11',
+        'status' => 'pending',
+        'responsible_user_id' => $assignee->id,
+    ]);
+    DailyActivity::create([
+        'support_activity_id' => $done->id,
+        'activity_date' => '2026-12-11',
+        'status' => 'done',
+    ]);
+    DailyActivity::create([
+        'support_activity_id' => $inactive->id,
+        'activity_date' => '2026-12-11',
+        'status' => 'pending',
+    ]);
+
+    Carbon::setTestNow('2026-12-12 00:05:00');
+    $service = app(SupportActivityCarryForwardService::class);
+
+    expect($service->run('2026-12-12'))->toBe(1)
+        ->and($service->run('2026-12-12'))->toBe(0);
+
+    $carried = DailyActivity::query()
+        ->where('support_activity_id', $pending->id)
+        ->whereDate('activity_date', '2026-12-12')
+        ->firstOrFail();
+
+    expect($carried->status)->toBe('pending')
+        ->and($carried->responsible_user_id)->toBe($assignee->id)
+        ->and($carried->updates()->count())->toBe(0);
+    $this->assertDatabaseMissing('daily_activities', [
+        'support_activity_id' => $done->id,
+        'activity_date' => '2026-12-12',
+    ]);
+    $this->assertDatabaseMissing('daily_activities', [
+        'support_activity_id' => $inactive->id,
+        'activity_date' => '2026-12-12',
+    ]);
+    Carbon::setTestNow();
+});
+
+test('only administrators can manually invoke carry-forward', function () {
+    $member = User::factory()->create();
+
+    expect(fn () => app(SupportActivityCarryForwardService::class)->run(today()->toDateString(), $member))
+        ->toThrow(\Symfony\Component\HttpKernel\Exception\HttpException::class);
+});
+
+test('not-reported totals count every available calendar day without a submitted update', function () {
+    Carbon::setTestNow('2026-12-10 09:00:00');
+    $author = User::factory()->create();
+    $activity = SupportActivity::create(['name' => 'Daily availability', 'is_active' => true]);
+    $reported = DailyActivity::create([
+        'support_activity_id' => $activity->id,
+        'activity_date' => '2026-12-10',
+        'status' => 'done',
+    ]);
+    $reported->updates()->create([
+        'user_id' => $author->id,
+        'actor_name' => $author->name,
+        'status' => 'done',
+        'remark' => 'Submitted for the first day.',
+    ]);
+    DailyActivity::create([
+        'support_activity_id' => $activity->id,
+        'activity_date' => '2026-12-11',
+        'status' => 'pending',
+    ]);
+
+    Carbon::setTestNow('2026-12-12 09:00:00');
+    app(SupportActivityCarryForwardService::class)->run('2026-12-12');
+
+    Livewire::actingAs($author)
+        ->test('pages::activity-history')
+        ->set('fromDate', '2026-12-10')
+        ->set('toDate', '2026-12-12')
+        ->call('applyFilters')
+        ->assertSee('not-reported activity-days within recorded activity-availability periods');
+
+    Carbon::setTestNow();
+});
+
+test('a carried-forward dashboard record stays not reported until an update is submitted', function () {
+    Carbon::setTestNow('2026-12-10 09:00:00');
+    $member = User::factory()->create();
+    $activity = SupportActivity::create(['name' => 'Awaiting daily update', 'is_active' => true]);
+    DailyActivity::create([
+        'support_activity_id' => $activity->id,
+        'activity_date' => '2026-12-11',
+        'status' => 'pending',
+    ]);
+
+    Carbon::setTestNow('2026-12-12 09:00:00');
+    app(SupportActivityCarryForwardService::class)->run('2026-12-12');
+
+    Livewire::actingAs($member)
+        ->test('pages::dashboard')
+        ->set('selectedDate', '2026-12-12')
+        ->set('filter', 'not_reported')
+        ->assertSee('Awaiting daily update')
+        ->assertSee('Not reported')
+        ->assertSee('Add update')
+        ->assertDontSee('Update activity');
+
+    Carbon::setTestNow();
+});
+
+test('reports filter update authors separately from responsible assignees', function () {
+    Carbon::setTestNow('2026-12-12 09:00:00');
+    $author = User::factory()->create(['name' => 'Update Author']);
+    $assignee = User::factory()->create(['name' => 'Responsible Assignee']);
+    $activity = SupportActivity::create(['name' => 'Separate report dimensions', 'is_active' => true]);
+    $day = DailyActivity::create([
+        'support_activity_id' => $activity->id,
+        'activity_date' => '2026-12-11',
+        'status' => 'done',
+        'responsible_user_id' => $assignee->id,
+    ]);
+    $day->updates()->create([
+        'user_id' => $author->id,
+        'actor_name' => $author->name,
+        'status' => 'done',
+        'remark' => 'Submitted by the author, assigned to another person.',
+    ]);
+
+    expect(DailyActivity::query()->whereDate('activity_date', '2026-12-11')->count())->toBe(1)
+        ->and($day->updates()->where('user_id', $author->id)->count())->toBe(1);
+
+    Livewire::actingAs($author)
+        ->test('pages::activity-history')
+        ->set('fromDate', '2026-12-11')
+        ->set('toDate', '2026-12-11')
+        ->call('applyFilters')
+        ->set('authorFilter', (string) $author->id)
+        ->assertSee('Separate report dimensions')
+        ->set('authorFilter', 'all')
+        ->set('assigneeFilter', (string) $assignee->id)
+        ->assertSee('Separate report dimensions')
+        ->set('assigneeFilter', (string) $author->id)
+        ->assertDontSee('Separate report dimensions');
+
+    Carbon::setTestNow();
 });

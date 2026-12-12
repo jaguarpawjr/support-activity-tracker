@@ -15,6 +15,7 @@ use Illuminate\Support\Str;
 use Laravel\Fortify\Contracts\PasskeyUser;
 use Laravel\Fortify\PasskeyAuthenticatable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use App\Services\AvailabilityPeriodService;
 
 /**
  * @property int $id
@@ -36,6 +37,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
 {
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable, PasskeyAuthenticatable, TwoFactorAuthenticatable;
+
+    protected static function booted(): void
+    {
+        static::created(fn (self $user) => app(AvailabilityPeriodService::class)->startPersonnel($user));
+        static::deleting(fn (self $user) => app(AvailabilityPeriodService::class)->endPersonnel($user));
+    }
 
     /**
      * Get the attributes that should be cast.
@@ -60,6 +67,12 @@ class User extends Authenticatable implements MustVerifyEmail, PasskeyUser
     public function activityUpdates(): HasMany
     {
         return $this->hasMany(ActivityUpdate::class);
+    }
+
+    /** @return HasMany<PersonnelAvailabilityPeriod, $this> */
+    public function availabilityPeriods(): HasMany
+    {
+        return $this->hasMany(PersonnelAvailabilityPeriod::class);
     }
 
     /**

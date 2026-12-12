@@ -6,6 +6,7 @@ use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
+use App\Services\SupportActivityCarryForwardService;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -62,3 +63,12 @@ Artisan::command('support:create-user', function () {
 
     return Command::SUCCESS;
 })->purpose('Securely provision an operator account with a hidden password prompt');
+
+Artisan::command('support:carry-forward {date? : Target calendar date (defaults to today)}', function (SupportActivityCarryForwardService $service) {
+    $date = $this->argument('date') ?? today()->toDateString();
+    $count = $service->run($date);
+
+    $this->info("Carried forward {$count} pending activities for {$date}.");
+
+    return Command::SUCCESS;
+})->purpose('Carry pending support activities forward to a calendar date');

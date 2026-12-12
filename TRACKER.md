@@ -33,3 +33,17 @@ The existing `/activity-history` URL redirects to `/reports`.
 ## Update integrity
 
 Activity updates are append-only. Daily status and responsibility are stored separately on the daily record. The responsible person is snapshotted from the reusable definition only when a daily record is first created. Every update submission uses a server-validated unique submission key to prevent duplicate timeline entries on retry or double submission.
+
+## Carry-forward and availability
+
+The `support:carry-forward` command and the administrator-only **Carry forward pending** action use the same service. It copies only yesterday's pending daily records to the target date, preserving their responsible-assignee snapshot and creating no update or attributed author. Re-running for the same date is safe: the unique activity/date key and conflict-tolerant insert prevent duplicates, and existing records are never overwritten.
+
+Laravel schedules carry-forward daily at 00:05 in the application timezone. Production needs a Render Cron Job (or equivalent) that runs `php artisan schedule:run` every minute. Configure it with the same application environment and database as the web service. Set production `APP_ENV`, `APP_KEY`, `APP_DEBUG=false`, `APP_URL`, and the appropriate `DB_CONNECTION`/database connection variables; the database must be reachable by both services. Keep the scheduler output and Laravel application logs available for failure investigation. A safe manual retry is `php artisan support:carry-forward YYYY-MM-DD`; it uses the same idempotent logic.
+
+Activity and personnel availability periods are recorded separately from update authors and responsible assignees. Personnel availability can be changed by an administrator on **Personnel**; activity availability follows definition activation/deactivation. Each period records its source:
+
+- `tracked`: changes recorded by the application after the migration.
+- `migration_cutoff`: current active definitions and existing personnel, starting on the migration date.
+- `recorded_daily_activity` / `recorded_update`: one-day historical periods backed by an actual daily record or authenticated update.
+
+The migration date is the historical cutoff. No pre-cutoff gaps or personnel/activity deactivation dates are inferred. Not-reported totals count every calendar day inside recorded activity-availability periods that has no submitted update; a carried-forward row without an update remains not reported. When a report is filtered by personnel, **Update author** means the authenticated update author and **Responsible assignee** means the daily-record assignee. Missing updates have neither dimension, so the aggregate not-reported total is intentionally omitted while either personnel filter is active. No Render deployment manifest is assumed or generated.

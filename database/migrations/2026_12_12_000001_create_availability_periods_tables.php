@@ -11,7 +11,12 @@ return new class extends Migration
     {
         Schema::create('support_activity_availability_periods', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('support_activity_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('support_activity_id');
+
+            $table->foreign('support_activity_id', 'sap_activity_fk')
+                ->references('id')
+                ->on('support_activities')
+                ->cascadeOnDelete();
             $table->date('available_from');
             $table->date('available_until')->nullable();
             $table->string('source', 40);
@@ -21,7 +26,12 @@ return new class extends Migration
 
         Schema::create('personnel_availability_periods', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->nullable()->constrained()->nullOnDelete();
+            $table->foreignId('user_id')->nullable();
+
+            $table->foreign('user_id', 'pap_user_fk')
+                ->references('id')
+                ->on('users')
+                ->nullOnDelete();
             $table->date('available_from');
             $table->date('available_until')->nullable();
             $table->string('source', 40);

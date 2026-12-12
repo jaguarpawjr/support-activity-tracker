@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\SupportActivity;
+use App\Services\AvailabilityPeriodService;
+use App\Services\SupportActivityCarryForwardService;
 use Illuminate\Validation\Rule;
 use Livewire\Attributes\Computed;
 use Livewire\Component;
@@ -65,8 +67,14 @@ new class extends Component
     {
         $activity = SupportActivity::findOrFail($id);
         $this->authorize('update', $activity);
-        $activity->update(['is_active' => ! $activity->is_active]);
+        app(AvailabilityPeriodService::class)->setActivityAvailable($activity, ! $activity->is_active);
         unset($this->activities);
+    }
+
+    public function carryForward(): void
+    {
+        $count = app(SupportActivityCarryForwardService::class)->run(today()->toDateString(), auth()->user());
+        session()->flash('success', "Carried forward {$count} pending activities from yesterday.");
     }
 
     public function cancel(): void
@@ -96,7 +104,10 @@ new class extends Component
             <h1>Activity definitions</h1>
             <p class="tracker-subtitle">Keep the team’s daily checklist focused, reusable and up to date.</p>
         </div>
-        <a class="tracker-button tracker-button-quiet" href="{{ route('dashboard') }}" wire:navigate>← Back to dashboard</a>
+        <div class="tracker-filter-row">
+            <button type="button" class="tracker-button tracker-button-outline" wire:click="carryForward" wire:loading.attr="disabled" wire:target="carryForward">Carry forward pending</button>
+            <a class="tracker-button tracker-button-quiet" href="{{ route('dashboard') }}" wire:navigate>← Back to dashboard</a>
+        </div>
     </header>
 
     @if (session('success')) <div class="tracker-notice" role="status">{{ session('success') }}</div> @endif
