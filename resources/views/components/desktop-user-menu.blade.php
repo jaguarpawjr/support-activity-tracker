@@ -15,7 +15,7 @@
             <div class="grid flex-1 text-start text-sm leading-tight">
                 <flux:heading class="truncate">{{ auth()->user()->name }}</flux:heading>
                 <flux:text class="truncate">{{ auth()->user()->email }}</flux:text>
-                <flux:text class="truncate text-xs">{{ auth()->user()->isAdmin() ? 'Administrator' : 'Operator' }}</flux:text>
+                <flux:text class="truncate text-xs">{{ auth()->user()->isAdmin() ? 'Administrator' : 'Member' }}</flux:text>
             </div>
         </div>
         <flux:menu.separator />

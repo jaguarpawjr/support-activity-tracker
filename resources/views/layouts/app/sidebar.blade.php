@@ -32,6 +32,11 @@
                             Activity Management
                         </flux:sidebar.item>
                     @endcan
+                    @can('viewAny', \App\Models\User::class)
+                        <flux:sidebar.item icon="users" :href="route('admin.users')" :current="request()->routeIs('admin.users')" wire:navigate>
+                            User Management
+                        </flux:sidebar.item>
+                    @endcan
                     <flux:sidebar.item icon="user-circle" :href="route('profile.edit')" :current="request()->routeIs('profile.edit','appearance.edit','security.edit')" wire:navigate>
                         Profile
                     </flux:sidebar.item>
@@ -70,7 +75,7 @@
                                 <div class="grid flex-1 text-start text-sm leading-tight">
                                     <flux:heading class="truncate">{{ auth()->user()->name }}</flux:heading>
                                     <flux:text class="truncate">{{ auth()->user()->email }}</flux:text>
-                                    <flux:text class="truncate">{{ auth()->user()->isAdmin() ? 'Administrator' : 'Operator' }}</flux:text>
+                                    <flux:text class="truncate">{{ auth()->user()->isAdmin() ? 'Administrator' : 'Member' }}</flux:text>
                                 </div>
                             </div>
                         </div>
@@ -88,6 +93,11 @@
                         @can('create', \App\Models\SupportActivity::class)
                             <flux:menu.item :href="route('admin.activities')" icon="cog" wire:navigate>
                                 {{ __('Activity Management') }}
+                            </flux:menu.item>
+                        @endcan
+                        @can('viewAny', \App\Models\User::class)
+                            <flux:menu.item :href="route('admin.users')" icon="users" wire:navigate>
+                                {{ __('User Management') }}
                             </flux:menu.item>
                         @endcan
                     </flux:menu.radio.group>

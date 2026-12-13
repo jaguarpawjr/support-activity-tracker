@@ -47,7 +47,7 @@ new class extends Component
                 <div class="tracker-history-card-top">
                     <div class="tracker-activity-title"><span class="tracker-avatar">{{ $person->initials() }}</span><div><h3>{{ $person->name }}</h3><p class="tracker-subtitle">{{ $person->email }}</p></div></div>
                     <div class="tracker-filter-row">
-                        <span class="tracker-status {{ $person->isAdmin() ? 'status-done' : 'status-not_reported' }}">{{ $person->isAdmin() ? 'Administrator' : 'Operator' }}</span>
+                        <span class="tracker-status {{ $person->isAdmin() ? 'status-done' : 'status-not_reported' }}">{{ $person->isAdmin() ? 'Administrator' : 'Member' }}</span>
                         <span class="tracker-status {{ $person->availabilityPeriods->isNotEmpty() ? 'status-done' : 'status-not_reported' }}">{{ $person->availabilityPeriods->isNotEmpty() ? 'Available' : 'Unavailable' }}</span>
                     </div>
                 </div>

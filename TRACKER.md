@@ -2,9 +2,11 @@
 
 The tracker is an authenticated applications-support workspace for operators and administrators.
 
-## Operator provisioning
+## User management and provisioning
 
-Public registration is disabled. Provision accounts only from a trusted server/terminal:
+Public registration is disabled. Administrators can create member or administrator accounts and manage roles from **User Management**. Access is restricted to administrators; new accounts are marked verified, consistent with the provisioning commands.
+
+The terminal command remains available for initial or operational provisioning:
 
 ```bash
 php artisan support:create-user
@@ -12,7 +14,7 @@ php artisan support:create-user
 
 The command prompts for the operator name, email, and hidden password. It never accepts a password as a command-line argument. The terminal prompt also asks whether the account should be an administrator.
 
-Administrator access can also be granted or revoked by email:
+Administrator access can also be granted or revoked by email when the web interface is unavailable:
 
 ```bash
 php artisan support:make-admin operator@example.com
@@ -27,6 +29,7 @@ php artisan support:make-admin operator@example.com --revoke
 - **Reports**: compatible custom-range activity history.
 - **Personnel**: actual operator directory and update counts.
 - **Activity Management**: administrator-only reusable definitions and responsible-person assignments.
+- **User Management**: administrator-only user search, account creation, account details, and role management.
 
 The existing `/activity-history` URL redirects to `/reports`.
 
