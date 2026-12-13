@@ -11,14 +11,17 @@ if [ "${1:-}" = "apache2-foreground" ]; then
     sed -i "s/<VirtualHost \*:80>/<VirtualHost *:${PORT}>/" \
         /etc/apache2/sites-available/000-default.conf
 
-    php artisan config:cache
+   php artisan config:cache
 
-    if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
-        php artisan migrate --force
-    fi
+if [ "${RUN_MIGRATIONS:-false}" = "true" ]; then
+    php artisan migrate --force
+fi
 
-    php artisan view:cache
+if [ "${PROVISION_ADMIN:-false}" = "true" ]; then
+    php artisan support:provision-admin
+fi
 
+php artisan view:cache
 fi
 
 exec "$@"

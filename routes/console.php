@@ -62,7 +62,52 @@ Artisan::command('support:create-user', function () {
     $this->info("Operator {$user->email} created successfully.");
 
     return Command::SUCCESS;
-})->purpose('Securely provision an operator account with a hidden password prompt');
+    })->purpose('Securely provision an operator account with a hidden password prompt');
+    
+    Artisan::command('support:provision-admin', function () {
+    $name = getenv('PROVISION_ADMIN_NAME') ?: '';
+    $email = getenv('PROVISION_ADMIN_EMAIL') ?: '';
+    $password = getenv('PROVISION_ADMIN_PASSWORD') ?: '';
+
+    $validator = Validator::make([
+        'name' => $name,
+        'email' => $email,
+        'password' => $password,
+    ], [
+        'name' => ['required', 'string', 'max:255'],
+        'email' => ['required', 'email', 'max:255'],
+        'password' => ['required', 'string', 'min:12'],
+    ]);
+
+    if ($validator->fails()) {
+        foreach ($validator->errors()->all() as $error) {
+            $this->error($error);
+        }
+
+        return Command::FAILURE;
+    }
+
+    if (User::query()->where('email', $email)->exists()) {
+        $this->error('An account with this email already exists.');
+
+        return Command::FAILURE;
+    }
+
+    $user = User::query()->create([
+        'name' => $name,
+        'email' => $email,
+        'password' => Hash::make($password),
+    ]);
+
+    $user->forceFill([
+        'is_admin' => true,
+        'email_verified_at' => now(),
+    ])->save();
+
+    $this->info("Administrator {$user->email} created successfully.");
+
+    return Command::SUCCESS;
+    })->purpose('Temporarily provision the first production administrator');
 
 Artisan::command('support:carry-forward {date? : Target calendar date (defaults to today)}', function (SupportActivityCarryForwardService $service) {
     $date = $this->argument('date') ?? today()->toDateString();
