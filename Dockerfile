@@ -8,18 +8,13 @@ WORKDIR /var/www/html
 
 # Install system libraries and PHP extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \
+    ca-certificates \
     libcurl4-openssl-dev \
     libonig-dev \
     libzip-dev \
     && docker-php-ext-install \
-        pdo_mysql \
-        mbstring \
-        curl \
-        zip \
-        bcmath \
-        pcntl \
-    && apt-get clean \
-    && rm -rf /var/lib/apt/lists/*
+        pdo_mysql mbstring curl zip bcmath pcntl opcache \
+    && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 # Install Composer
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
